@@ -24,6 +24,15 @@ Freelancers, agencies, or product developers who want a reliable, modern foundat
 
 == Changelog ==
 
+= 1.4.2 =
+
+* Security: Enforced multisite site-membership checks on login, password reset, and protected page templates.
+* Updated: Excluded additional dev, IDE, and documentation files/folders (.gitattributes, AGENTS.md, mkdocs.yml, docs, site, tests, etc.) from production builds.
+* Fixed: PSR-4 namespaces in Admin\Product, Admin\Metaboxes\Sample, and MakeSequence.stub.
+* Fixed: Elementor widget auto-loading path in Elementor.php and directory creation in make:sequence.
+* Fixed: Registered Sample metabox and WooCommerce Product classes in Bootstrap.php.
+* Fixed: Cleaned up leftover text domains and project-specific references in PageTemplates.php, BaseModule.php, MakeModule.stub, and authentication.js.
+
 = 1.4.1 =
 
 * New: Added make:sequence CLI command
