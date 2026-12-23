@@ -1,13 +1,15 @@
 <?php
 /**
- * Module for {{label}}.
+ * {{label}} Module
  *
- * @package Xe Plugin
+ * @package  Xe Plugin
  */
 
 namespace Xe_Plugin\Modules;
 
 use Xe_Plugin\Modules\BaseModule;
+use Xe_Plugin\Sequence;
+use Xe_Plugin\Utils;
 
 class {{class}} extends BaseModule {
 
@@ -16,42 +18,108 @@ class {{class}} extends BaseModule {
    *
    * @var string
    */
-  protected $nonce = '_xe_plugin_{{module_name}}_nonce';
+  protected $nonce = '_xe_plugin_{{nonce}}_nonce';
 
   /**
    * Nonce action
    *
    * @var string
    */
-  protected $nonce_action = '_xe_plugin_{{module_name}}_action';
+  protected $nonce_action = '_xe_plugin_{{nonce}}_action';
 
   /**
-   * Table
+   * Custom post type
    *
    * @var string
    */
-  protected $table = '_xe_plugin_{{module_name}}';
+  public $post_type = '';
 
   /**
    * Endpoint
    *
    * @var string
    */
-  protected $endpoint = '';
+  public $endpoint = '';
 
   /**
-   * Fields
-   *
-   * @var array
+   * Constructor
    */
-  protected $fields = array(
+  public function __construct() {
 
-    'full_name' => array(
-      'type' => 'text',
-      'required' => true,
-      'sanitize' => 'text',
-    ),
+    parent::__construct();
 
-  );
+  }
+
+  /**
+   * Save ticket
+   *
+   * @return void
+   */
+  public function save() {
+
+    if ( 'POST' !== $_SERVER['REQUEST_METHOD'] ) {
+      return;
+    }
+
+    if ( ! $this->is_valid_request() ) {
+      set_transient( '_xe_plugin_alert', 'invalid_request', 30 );
+      return;
+    }
+
+    $errors = [];
+
+    $id = absint( $_POST['id'] ?? 0 );
+    $is_new = ! $id;
+
+    $sample = sanitize_text_field( $_POST['sample'] ?? '' );
+
+    if ( empty( $sample ) ) {
+      $errors['sample'] = esc_html__( 'sample is required', 'xe-plugin' );
+    }
+
+    $form_data = [
+      'id' => $id,
+      'sample' => $sample,
+    ];
+
+    // Errors
+    if ( ! empty( $errors ) ) {
+
+      set_transient( '_xe_plugin_form_data', $form_data, 30 );
+      set_transient( '_xe_plugin_errors', $errors, 30 );
+
+    // Save or update
+    } else {
+
+      $post_data = [
+        'post_title'  => $sample,
+        'post_type'   => $this->post_type,
+        'post_status' => 'publish',
+      ];
+
+      if ( ! $is_new ) {
+        $post_data['ID'] = $id;
+      }
+
+      $post_id = $id ? wp_update_post( $post_data, true ) : wp_insert_post( $post_data, true );
+
+      if ( ! is_wp_error( $post_id ) ) {
+
+        foreach ( $form_data as $key => $value ) {
+
+          update_post_meta( $post_id, '_' . $key, $value );
+
+        }
+
+        set_transient( '_xe_plugin_alert', $id ? 'updated' : 'saved', 30 );
+
+        wp_safe_redirect( _xe_plugin()->endpoints()->get_current_url( "edit/{$post_id}" ) );
+        exit;
+
+      }
+
+    }
+
+  }
 
 }

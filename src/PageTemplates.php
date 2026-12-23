@@ -37,25 +37,25 @@ class PageTemplates {
 
     return [
       'xep-login' => [
-        'title' => esc_html__( 'Login', 'three-q' ),
+        'title' => esc_html__( 'Login', 'xe-plugin' ),
         'path' => $page_templates . '/login.php',
         'single_use' => true,
         'auth' => false
       ],
       'xep-signup' => [
-        'title' => esc_html__( 'Signup', 'three-q' ),
+        'title' => esc_html__( 'Signup', 'xe-plugin' ),
         'path' => $page_templates . '/signup.php',
         'single_use' => true,
         'auth' => false
       ],
       'xep-forgot-password' => [
-        'title' => esc_html__( 'Forgot Password', 'three-q' ),
+        'title' => esc_html__( 'Forgot Password', 'xe-plugin' ),
         'path' => $page_templates . '/forgot-password.php',
         'single_use' => true,
         'auth' => false
       ],
       'xep-dashboard' => [
-        'title' => esc_html__( 'Dashboard', 'three-q' ),
+        'title' => esc_html__( 'Dashboard', 'xe-plugin' ),
         'path' => $page_templates . '/dashboard.php',
         'single_use' => true,
         'auth' => true

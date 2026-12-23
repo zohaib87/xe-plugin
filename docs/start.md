@@ -1,49 +1,97 @@
+# Installation & Quickstart
 
-## Get Starter Plugin
+This guide will walk you through setting up a new WordPress plugin using the **Xe Plugin** boilerplate.
 
-Download fresh copy of [Xe Plugin](https://github.com/XeCreators/xe-plugin) and extract it to you development environment. Change folder name to your theme name. e.g: `xurais` or `xu-rais`.
+---
 
+## Step 1: Download or Clone the Repository
 
-## Install Nodejs
+Download the latest release or clone the repository directly into your WordPress installation's `wp-content/plugins/` directory:
 
-[Nodejs](https://nodejs.org/en/) is a JavaScript runtime built on [Chrome's V8 JavaScript engine](https://v8.dev/).  Install the latest version from their website if you don't have it installed already. You can check `Nodejs` version using the following command.
+```bash
+cd /path/to/wordpress/wp-content/plugins/
+git clone https://github.com/XeCreators/xe-plugin.git my-plugin
+```
 
-    node -v
+Rename the folder from `xe-plugin` to your desired plugin slug (e.g., `my-plugin` or `custom-crm`).
 
-You can check `npm` version using the following command.
+```bash
+cd my-plugin
+```
 
-    npm -v
+---
 
+## Step 2: Install Composer Dependencies
 
-## Initialization
+Xe Plugin utilizes PSR-4 autoloading via Composer. Ensure your dependencies and autoloader are installed:
 
-1. Navigate to `node_scripts` folder.
-2. Open `config.json` with your favorite editor.
-3. Change `name` to your theme name. eg: `Xurais` or `Xu Rais` (Capitalized).
+```bash
+composer install
+```
 
-        "name": "Xurais",
+---
 
-4. Chang `global` to a friendly and short name. eg: `xur` or `xura` (Lowercase).
+## Step 3: Configure `config.json`
 
-        "global": "xur",
+Open `config.json` located at the root of the plugin directory:
 
-5. Open command line, navigate to project folder and run this command to install dependencies:
+```json
+{
+  "name": "My Plugin",
+  "jsObject": "myPlugin",
+  "endpointsKeyPrefix": "mp",
+  "build": "D:/Projects/Builds"
+}
+```
 
-        npm install
+- **`name`**: The human-readable name of your plugin (e.g., `"Custom CRM"` or `"Awesome Store"`).
+- **`jsObject`**: The global JavaScript object name for localized data (e.g., `customCrm`).
+- **`endpointsKeyPrefix`**: A unique prefix for rewrite endpoints and template IDs (e.g., `crm` or `as`).
+- **`build`**: Destination directory where production builds will be generated.
 
-6. Now run following command to automatically change `text-domain`, `prefixes`, `DocBlocks`, `global variables` and `global object (JavaScript)` according to your `config.json` file.
+---
 
-        npm run init
+## Step 4: Run the Initialization Command
 
+Run the `init` command using the built-in PHP CLI runner:
 
-## Build
+```bash
+php xe init
+```
 
-Open `config.json` inside `node_scripts` folder and change `build` path to your desired location.
+### What `php xe init` does automatically:
+1. Replaces all instances of `Xe Plugin`, `xe-plugin`, `_xe_plugin`, `XE_PLUGIN_`, `Xe_Plugin`, `xePlugin`, and `xep-` across all `.php`, `.js`, `.css`, `.json`, `.txt`, and `.stub` files.
+2. Renames the main file from `xe-plugin.php` to your new slug (e.g., `my-plugin.php`).
+3. Updates the plugin header metadata (`Text Domain`, `Plugin Name`, etc.).
+4. Runs `composer dump-autoload` to re-index all renamed namespaces.
 
-    "build": "E:/Projects/Xe Plugin",
+---
 
-Once you have completed your plugin, run the below command to generate a clean copy. `.pot` file will also be generated inside languages folder.
+## Step 5: Activate in WordPress
 
-    npm run build
+1. Log in to your WordPress Admin Dashboard.
+2. Navigate to **Plugins** > **Installed Plugins**.
+3. Locate your newly named plugin and click **Activate**.
 
-<br>
+---
+
+## Step 6: Available CLI Commands
+
+After initializing your plugin, you can use the built-in CLI to scaffold features rapidly:
+
+```bash
+# Display help and list all commands
+php xe
+
+# Generate a new CRUD module controller
+php xe make:module Ticket
+
+# Generate a custom database sequence table
+php xe make:sequence Invoice
+
+# Generate a new Elementor widget
+php xe make:elementor PricingTable
+
+# Compile a clean production release with POT translation file
+php xe build
+```

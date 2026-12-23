@@ -17,7 +17,7 @@
  * @package Xe Plugin
  */
 
-namespace Xe_Plugin\Frontend;
+namespace Xe_Plugin\Admin;
 
 class Product {
 

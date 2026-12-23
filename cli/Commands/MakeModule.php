@@ -40,13 +40,9 @@ class MakeModule {
       )
     );
 
-    $module_name = strtolower( $name );
+    $nonce = strtolower( $name );
 
-    $label = str_replace(
-      '_',
-      ' ',
-      $module_name
-    );
+    $label = ucwords( str_replace( '_', ' ', $nonce ) );
 
     $stub = file_get_contents(
       dirname( __DIR__, 2 ) . '/stubs/MakeModule.stub'
@@ -56,12 +52,12 @@ class MakeModule {
       [
         '{{label}}',
         '{{class}}',
-        '{{module_name}}',
+        '{{nonce}}',
       ],
       [
         $label,
         $class,
-        $module_name,
+        $nonce,
       ],
       $stub
     );

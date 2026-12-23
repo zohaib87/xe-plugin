@@ -24,6 +24,12 @@ Freelancers, agencies, or product developers who want a reliable, modern foundat
 
 == Changelog ==
 
+= 1.4.1 =
+
+* New: Added make:sequence CLI command
+* New: Added make:module CLI command
+* Fixed: Some minor bugs
+
 = 1.4.0 =
 
 * New: Added make:table and make:module CLI commands

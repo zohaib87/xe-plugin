@@ -5,6 +5,13 @@
 
   "use strict";
 
+  /**
+   * Helper to generate alert markup
+   */
+  function xePluginAlert( type, message ) {
+    return '<div class="alert alert-' + type + '">' + message + '</div>';
+  }
+
 	/**
    * Login
    *
@@ -30,18 +37,18 @@
 			beforeSend: function () {
 
 				$( '#login-btn' ).addClass( 'disabled' );
-				$( '#alerts' ).html( xemPosAlert( 'info', xePlugin.strings.pleaseWait, true, false ) );
+				$( '#alerts' ).html( xePluginAlert( 'info', xePlugin.strings.pleaseWait ) );
 
 			},
 			success: function ( data ) {
 
 				if ( data.error != '' ) {
 
-					$( '#alerts' ).html( xemPosAlert( 'danger', data.error, false, true ) );
+					$( '#alerts' ).html( xePluginAlert( 'danger', data.error ) );
 
 				} else if ( data.success != '' ) {
 
-					$( '#alerts' ).html( xemPosAlert( 'success', data.success, false, true ) );
+					$( '#alerts' ).html( xePluginAlert( 'success', data.success ) );
 
 					if ( redirectTo !== null ) {
 
@@ -60,11 +67,11 @@
 
 				if ( status === 'timeout' ) {
 
-					$( '#alerts' ).html( xemPosAlert( 'danger', xePlugin.string.timeout, false, true ) );
+					$( '#alerts' ).html( xePluginAlert( 'danger', ( xePlugin.strings && xePlugin.strings.timeout ) ? xePlugin.strings.timeout : 'Request timeout.' ) );
 
 				} else {
 
-					$( '#alerts' ).html( xemPosAlert( 'danger', xePlugin.strings.errorOccurred + error, false, true ) );
+					$( '#alerts' ).html( xePluginAlert( 'danger', xePlugin.strings.errorOccurred + error ) );
 
 				}
 
@@ -97,7 +104,7 @@
 			beforeSend: function () {
 
 				$( '#reset-btn' ).addClass( 'disabled' );
-				$( '#alerts' ).html( xemPosAlert( 'info', xePlugin.strings.pleaseWait, true, false ) );
+				$( '#alerts' ).html( xePluginAlert( 'info', xePlugin.strings.pleaseWait ) );
 
 			},
 			success: function ( data ) {
@@ -106,11 +113,11 @@
 
 				if ( data.error != '' ) {
 
-					$( '#alerts' ).html( xemPosAlert( 'danger', data.error, false, true ) );
+					$( '#alerts' ).html( xePluginAlert( 'danger', data.error ) );
 
 				} else if ( data.success != '' ) {
 
-					$( '#alerts' ).html( xemPosAlert( 'success', data.success, false, true ) );
+					$( '#alerts' ).html( xePluginAlert( 'success', data.success ) );
 
 				}
 

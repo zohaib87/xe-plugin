@@ -1,13 +1,13 @@
 <?php
 /**
- * Make table command
+ * Make sequence command
  *
  * @package Xe Plugin
  */
 
 namespace XePlugin\CLI\Commands;
 
-class MakeTable {
+class MakeSequence {
 
   /**
    * Handle command
@@ -22,7 +22,7 @@ class MakeTable {
 
     if ( empty( $name ) ) {
 
-      echo "Table name required.\n";
+      echo "Sequence name required.\n";
 
       return;
 
@@ -42,14 +42,10 @@ class MakeTable {
 
     $table_name = strtolower( $name );
 
-    $label = str_replace(
-      '_',
-      ' ',
-      $table_name
-    );
+    $label = ucwords( str_replace( '_', ' ', $table_name ) );
 
     $stub = file_get_contents(
-      dirname( __DIR__, 2 ) . '/stubs/MakeTable.stub'
+      dirname( __DIR__, 2 ) . '/stubs/MakeSequence.stub'
     );
 
     $stub = str_replace(
@@ -66,11 +62,17 @@ class MakeTable {
       $stub
     );
 
-    $path = dirname( __DIR__, 2 ) . '/src/Database/Tables/' . $class . '.php';
+    $dir = dirname( __DIR__, 2 ) . '/src/Database/Sequences';
+
+    if ( ! is_dir( $dir ) ) {
+      mkdir( $dir, 0755, true );
+    }
+
+    $path = $dir . '/' . $class . '.php';
 
     if ( file_exists( $path ) ) {
 
-      echo "Table already exists.\n";
+      echo "Sequence already exists.\n";
 
       return;
 
@@ -80,7 +82,7 @@ class MakeTable {
 
     exec( 'composer dump-autoload' );
 
-    echo "Table created successfully.\n";
+    echo "Sequence created successfully.\n";
 
   }
 

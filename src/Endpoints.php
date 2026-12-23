@@ -80,7 +80,7 @@ class Endpoints {
 
     foreach ( $this->all() as $key => $array ) {
 
-      add_rewrite_endpoint( $array['slug'], EP_ROOT );
+      add_rewrite_endpoint( $array['slug'], EP_ROOT | EP_PAGES );
 
     }
 
@@ -131,7 +131,13 @@ class Endpoints {
    */
   public function get_url_by_key( string $key, string $path = '' ): string {
 
-    return esc_url( trailingslashit( home_url( $this->all()[ $key ]['slug'] . ltrim( $path, '/' ) ) ) );
+    $url = trailingslashit( home_url( $this->all()[ $key ]['slug'] ) );
+
+    if ( ! empty( $path ) ) {
+      $url .= trailingslashit( ltrim( $path, '/' ) );
+    }
+
+    return $url;
 
   }
 
@@ -186,7 +192,56 @@ class Endpoints {
    */
   public function get_slug(): string {
 
-    return ! empty( self::get_key() ) ? $this->all()[ self::get_key() ]['slug'] : '';
+    $key = $this->get_key();
+
+    if ( empty( $key ) ) {
+      return '';
+    }
+
+    return $this->all()[ $key ]['slug'];
+
+  }
+
+  /**
+   * Get current endpoint's subpath
+   *
+   * @return string
+   */
+  public function get_subpath(): string {
+
+    $key = $this->get_key();
+
+    if ( empty( $key ) ) return '';
+
+    return trim( get_query_var( $this->all()[ $key ]['slug'] ), '/' );
+
+  }
+
+  /**
+   * Get current endpoint action.
+   *
+   * @return string
+   */
+  public function get_action(): string {
+
+    $subpath = $this->get_subpath();
+    $parts = explode( '/', $subpath );
+
+    return $parts[0] ?? '';
+
+  }
+
+  /**
+   * Get current endpoint ID.
+   *
+   * @return int
+   */
+  public function get_id(): int {
+
+    $subpath = $this->get_subpath();
+    $parts = explode( '/', $subpath );
+
+    return absint( $parts[1] ?? 0 );
 
   }
 
@@ -209,20 +264,6 @@ class Endpoints {
     }
 
     return '';
-
-  }
-
-  /**
-   * Get endpoint's edit Url using key.
-   *
-   * @param string    $key    Endpoint ID/key
-   * @param string    $id     Post ID/key
-   *
-   * @return string url of the endpoint
-   */
-  public function get_edit_url( $key, $id ): string {
-
-    return esc_url( home_url( $this->all()[ $key ]['slug'] . '/?edit=' . esc_attr( $id ) ) );
 
   }
 

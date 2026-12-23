@@ -7,26 +7,53 @@ edit_uri: ''
 nav:
   - Getting Started:
     - Introduction: index.md
-    - Let's Start: start.md
+    - Installation & Setup: start.md
+    - Configuration (config.json): configuration.md
+  - CLI Commands:
+    - CLI Overview: cli/overview.md
+    - Project Init & Build: cli/init-build.md
+    - Code Generators: cli/generators.md
+  - Architecture:
+    - Architecture Overview: architecture/overview.md
+    - Plugin Container: architecture/plugin-container.md
+    - Scoped Bootstrapping: architecture/bootstrapping.md
+  - Core Features:
+    - Options & Defaults: features/options-and-defaults.md
+    - Virtual Rewrite Endpoints: features/endpoints.md
+    - Page Templates & Auth: features/page-templates.md
+    - CRUD Modules (BaseModule): features/modules.md
+    - Database Sequences: features/sequences.md
+    - CPTs & Taxonomies: features/cpt-and-taxonomies.md
+    - Elementor Widgets: features/elementor.md
+    - WooCommerce Integration: features/woocommerce.md
+    - AJAX Handlers: features/ajax.md
   - Helpers:
-    - Class Defaults: defaults.md
-    - Class Helpers: helpers.md
+    - Utils Library: helpers/utils.md
+    - Centralized Strings: helpers/strings.md
   - Support: support.md
 
 theme:
   name: material
   features:
     - navigation.tabs
+    - navigation.sections
+    - navigation.expand
+    - content.code.copy
 
 markdown_extensions:
   - attr_list
   - pymdownx.tasklist:
       custom_checkbox: true
   - pymdownx.emoji:
-      emoji_index: !!python/name:materialx.emoji.twemoji
-      emoji_generator: !!python/name:materialx.emoji.to_svg
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
   - pymdownx.critic:
       mode: view
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.superfences
+  - admonition
+  - pymdownx.details
 
 extra:
   social:

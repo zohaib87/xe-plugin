@@ -90,6 +90,10 @@ class Ajax {
           /* translators: 1: opening strong tag, 2: closing strong tag */
           $error = sprintf( esc_html__( '%1$sError:%2$s There is no account with that username or email address.', 'xe-plugin' ), '<strong>', '</strong>' );
 
+        } elseif ( is_multisite() && ! is_user_member_of_blog( $user_data->ID, get_current_blog_id() ) && ! is_super_admin( $user_data->ID ) ) {
+
+          $error = esc_html__( 'You do not have permission to access this site.', 'xe-plugin' );
+
         } else {
 
           $user_signon = wp_signon( [
@@ -153,7 +157,7 @@ class Ajax {
         if ( empty( $user_data ) ) {
 
           $user_data = get_user_by( 'login', $user_login );
-          $user_login = $user_data->user_email;
+          $user_login = $user_data ? $user_data->user_email : '';
 
         }
 
@@ -161,6 +165,10 @@ class Ajax {
 
           /* translators: 1: opening strong tag, 2: closing strong tag */
           $error = sprintf( esc_html__( '%1$sError:%2$s There is no account with that username or email address.', 'xe-plugin' ), '<strong>', '</strong>' );
+
+        } elseif ( is_multisite() && ! is_user_member_of_blog( $user_data->ID, get_current_blog_id() ) && ! is_super_admin( $user_data->ID ) ) {
+
+          $error = esc_html__( 'You do not have permission to access this site.', 'xe-plugin' );
 
         } else {
 

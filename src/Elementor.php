@@ -31,7 +31,7 @@ class Elementor {
    */
   public function widgets( $widgets_manager ) {
 
-    $widget_files = glob( _xe_plugin()->path() . 'Elementor/*.php' );
+    $widget_files = glob( _xe_plugin()->path( 'src/Elementor/*.php' ) );
 
     if ( empty( $widget_files ) ) {
       return;

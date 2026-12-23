@@ -17,9 +17,12 @@ use Xe_Plugin\Elementor;
 use Xe_Plugin\Admin\Assets as AdminAssets;
 use Xe_Plugin\Admin\Views as AdminViews;
 use Xe_Plugin\Admin\MenuPages;
+use Xe_Plugin\Admin\Metaboxes\Sample as SampleMetabox;
+use Xe_Plugin\Admin\Product as AdminProduct;
 use Xe_Plugin\Frontend\Views as FrontendViews;
 use Xe_Plugin\Frontend\Assets as FrontendAssets;
 use Xe_Plugin\Frontend\Shortcodes;
+use Xe_Plugin\Frontend\Product as FrontendProduct;
 
 class Bootstrap {
 
@@ -46,7 +49,9 @@ class Bootstrap {
   protected array $admin = [
     AdminAssets::class,
     AdminViews::class,
-    MenuPages::class
+    MenuPages::class,
+    SampleMetabox::class,
+    AdminProduct::class
   ];
 
   /**
@@ -57,7 +62,8 @@ class Bootstrap {
   protected array $frontend = [
     FrontendAssets::class,
     FrontendViews::class,
-    Shortcodes::class
+    Shortcodes::class,
+    FrontendProduct::class
   ];
 
   /**

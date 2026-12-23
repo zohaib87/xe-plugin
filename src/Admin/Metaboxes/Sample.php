@@ -8,7 +8,7 @@
  * @package Xe Plugin
  */
 
-namespace Xe_Plugin\Admin\MetaBoxes;
+namespace Xe_Plugin\Admin\Metaboxes;
 
 use Xe_Plugin\Utils;
 

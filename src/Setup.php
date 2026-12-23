@@ -29,6 +29,17 @@ class Setup {
   }
 
   /**
+   * Check if current user is authenticated and authorized for the active site.
+   *
+   * @return bool
+   */
+  public static function is_authorized(): bool {
+
+    return is_user_logged_in() && ( ! is_multisite() || is_user_member_of_blog( get_current_user_id() ) || is_super_admin() );
+
+  }
+
+  /**
    * Enforce authentication for protected page templates.
    *
    * Redirects unauthenticated users to the login page
@@ -50,7 +61,7 @@ class Setup {
     // Get only keys of page templates
     $template_keys = array_keys( $filtered_templates );
 
-    if ( in_array( $current_template, $template_keys ) && ! is_user_logged_in() ) {
+    if ( in_array( $current_template, $template_keys ) && ! self::is_authorized() ) {
 
       wp_redirect( get_permalink( _xe_plugin()->templates()->get_page_id( 'xep-login' ) ) );
       exit;
@@ -81,7 +92,7 @@ class Setup {
     // Get only keys of page templates
     $template_keys = array_keys( $filtered_templates );
 
-    if ( in_array( $current_template, $template_keys ) && is_user_logged_in() ) {
+    if ( in_array( $current_template, $template_keys ) && self::is_authorized() ) {
 
       wp_redirect( get_permalink( _xe_plugin()->templates()->get_page_id( 'xep-dashboard' ) ) );
       exit;
@@ -110,7 +121,7 @@ class Setup {
   //   // Get only keys of page endpoints
   //   $endpoints = array_keys( $filtered_endpoints );
 
-  //   if ( in_array( _xe_plugin()->endpoints()->get_key(), $endpoints ) && ! is_user_logged_in() ) {
+  //   if ( in_array( _xe_plugin()->endpoints()->get_key(), $endpoints ) && ! self::is_authorized() ) {
 
   //     $current_url = ( is_ssl() ? 'https://' : 'http://' ) . $_SERVER['HTTP_HOST'] . $_SERVER['REQUEST_URI'];
 
@@ -144,7 +155,7 @@ class Setup {
   //   // Get only keys of page endpoints
   //   $endpoints = array_keys( $filtered_endpoints );
 
-  //   if ( in_array( $current_endpoint, $endpoints ) && is_user_logged_in() ) {
+  //   if ( in_array( $current_endpoint, $endpoints ) && self::is_authorized() ) {
 
   //     wp_redirect( _xe_plugin()->endpoints()->get_url_by_key( 'xep-dashboard' ) );
   //     exit;

@@ -18,8 +18,8 @@ class Console {
     'init'           => Commands\Init::class,
     'build'          => Commands\Build::class,
     'docs'           => Commands\Docs::class,
-    'make:table'     => Commands\MakeTable::class,
     'make:module'    => Commands\MakeModule::class,
+    'make:sequence'  => Commands\MakeSequence::class,
     'make:elementor' => Commands\MakeElementor::class,
   ];
 
