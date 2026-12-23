@@ -74,14 +74,20 @@ class Build {
 
     $exclude_files = [
       '.gitignore',
+      '.gitattributes',
+      '.editorconfig',
+      '.DS_Store',
+      'Thumbs.db',
       'package.json',
       'package-lock.json',
       'composer.json',
       'composer.lock',
       'sftp-config.json',
       'config.json',
+      'mkdocs.yml',
       'README.md',
       'LICENSE.md',
+      'AGENTS.md',
       'xe'
     ];
 
@@ -89,10 +95,18 @@ class Build {
       '.git',
       '.github',
       '.vscode',
+      '.idea',
+      '.claude',
+      '.cursor',
+      '.gemini',
       'node_modules',
       'node_scripts',
       'cli',
-      'stubs'
+      'stubs',
+      'docs',
+      'site',
+      'tests',
+      'bin'
     ];
 
     if ( ! is_dir( $destination ) ) {
